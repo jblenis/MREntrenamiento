@@ -28,13 +28,29 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const handleMobileNav = (e, href) => {
+  const handleNavClick = (e, href) => {
     e.preventDefault();
-    setOpen(false);
+    const wasOpen = open;
+    if (wasOpen) {
+      document.body.style.overflow = '';
+      setOpen(false);
+    }
+
     const id = href.replace('#', '');
-    requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const scrollToTarget = () => {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    if (wasOpen) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(scrollToTarget);
+      });
+    } else {
+      scrollToTarget();
+    }
   };
 
   return (
@@ -43,7 +59,7 @@ export default function Navbar() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <a
             href="#inicio"
-            onClick={() => setOpen(false)}
+            onClick={(e) => handleNavClick(e, '#inicio')}
             className="flex items-center gap-3 shrink-0"
           >
             <img
@@ -61,6 +77,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="text-sm text-zinc-300 hover:text-white transition-colors"
               >
                 {link.label}
@@ -114,13 +131,13 @@ export default function Navbar() {
 
       {/* Semi-transparent High-Contrast Editorial Mobile Overlay Menu */}
       {open && (
-        <div className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-[#0B0D0E]/85 backdrop-blur-xl border-t border-white/10 flex flex-col justify-between px-6 py-8 overflow-y-auto">
+        <div className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-[#0B0D0E]/55 backdrop-blur-md border-t border-white/10 flex flex-col justify-between px-6 py-8 overflow-y-auto">
           <nav className="divide-y divide-zinc-800 border-t border-b border-zinc-800" aria-label="Menú móvil">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={(e) => handleMobileNav(e, link.href)}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="group py-5 flex items-center justify-between text-white active:bg-zinc-900/60"
               >
                 <div className="flex items-baseline gap-4">

@@ -106,10 +106,6 @@ function AutoPauseVideo({ src, poster, label }) {
         preload="metadata"
         className="w-full h-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-      <span className="absolute bottom-3 left-3.5 text-xs sm:text-sm font-medium text-white pointer-events-none">
-        {label}
-      </span>
     </div>
   );
 }
@@ -120,7 +116,7 @@ export default function GymSection() {
   return (
     <section
       id="mr"
-      className="pt-12 sm:pt-16 pb-20 sm:pb-28 px-4 sm:px-6 max-w-6xl mx-auto"
+      className="scroll-mt-20 sm:scroll-mt-24 pt-12 sm:pt-16 pb-20 sm:pb-28 px-4 sm:px-6 max-w-6xl mx-auto"
     >
       {/* Editorial Intro */}
       <div className="border-t border-white/10 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
@@ -154,10 +150,6 @@ export default function GymSection() {
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             style={{ objectPosition: FEATURED_PHOTOS[0].objectPosition }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-          <span className="absolute bottom-4 left-4 text-xs sm:text-sm font-medium text-white">
-            {FEATURED_PHOTOS[0].label}
-          </span>
         </button>
 
         <button
@@ -172,10 +164,6 @@ export default function GymSection() {
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             style={{ objectPosition: FEATURED_PHOTOS[1].objectPosition }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-          <span className="absolute bottom-4 left-4 text-xs sm:text-sm font-medium text-white">
-            {FEATURED_PHOTOS[1].label}
-          </span>
         </button>
       </div>
 
@@ -194,10 +182,6 @@ export default function GymSection() {
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-            <span className="absolute bottom-2.5 left-3 right-3 text-[11px] sm:text-xs font-medium text-zinc-100 leading-tight">
-              {photo.label}
-            </span>
           </button>
         ))}
       </div>
@@ -253,9 +237,6 @@ export default function GymSection() {
               alt={selectedPhoto.alt}
               className="w-full max-h-[82vh] object-contain rounded-lg bg-black"
             />
-            <p className="mt-3 text-sm text-zinc-300 text-center">
-              {selectedPhoto.label}
-            </p>
           </div>
         </div>
       )}

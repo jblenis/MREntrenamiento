@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   :root {
     color-scheme: dark;
-    scroll-behavior: smooth;
   }
 
   body {
@@ -19,7 +22,7 @@
   }
 
   section[id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 5rem;
   }
 }
 

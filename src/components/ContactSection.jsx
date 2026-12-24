@@ -3,7 +3,7 @@ import { LINKS } from '../constants/links';
 
 export default function ContactSection() {
   return (
-    <section id="contacto" className="pb-20 sm:pb-28 px-4 sm:px-6 max-w-6xl mx-auto">
+    <section id="contacto" className="scroll-mt-20 sm:scroll-mt-24 pb-20 sm:pb-28 px-4 sm:px-6 max-w-6xl mx-auto">
       <div className="border-t border-white/10 pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left: Direct Contact & Social Links */}
         <div className="lg:col-span-5 space-y-6">

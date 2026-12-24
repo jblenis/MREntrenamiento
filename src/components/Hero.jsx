@@ -34,7 +34,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative pt-16 min-h-[88vh] sm:min-h-[92vh] flex items-end overflow-hidden bg-[#0B0D0E]"
+      className="relative scroll-mt-20 sm:scroll-mt-24 pt-16 min-h-[88vh] sm:min-h-[92vh] flex items-end overflow-hidden bg-[#0B0D0E]"
     >
       {/* Real gym photos rotating automatically */}
       {HERO_PHOTOS.map((photo, idx) => (

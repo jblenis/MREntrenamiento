@@ -22,7 +22,7 @@ export default function ScheduleSection() {
   return (
     <section
       id="horarios"
-      className="pb-20 sm:pb-28 px-4 sm:px-6 max-w-6xl mx-auto"
+      className="scroll-mt-20 sm:scroll-mt-24 pb-20 sm:pb-28 px-4 sm:px-6 max-w-6xl mx-auto"
     >
       <div className="border-t border-white/10 pt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
